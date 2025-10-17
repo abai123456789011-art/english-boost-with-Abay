@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>English Boost with Abay</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #007bff, #ffcc00);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    h1 {
+      margin-top: 50px;
+      font-size: 2.5em;
+      animation: fadeIn 2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .word-card {
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      display: inline-block;
+      padding: 20px;
+      margin: 10px;
+      transition: 0.3s;
+    }
+    .word-card:hover {
+      background: rgba(255,255,255,0.4);
+      transform: scale(1.05);
+    }
+    button {
+      background-color: white;
+      color: #007bff;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #007bff;
+      color: white;
+    }
+    #quiz {
+      margin-top: 50px;
+      padding: 20px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to <br> English Boost with Abay!</h1>
+  <p>🎧 Learn English easily and have fun!</p>
+
+  <div id="words">
+    <div class="word-card">
+      <h3>Apple 🍎</h3>
+      <p>Яблоко</p>
+      <button onclick="playSound('apple')">🔊 Listen</button>
+    </div>
+    <div class="word-card">
+      <h3>Friend 🤝</h3>
+      <p>Друг</p>
+      <button onclick="playSound('friend')">🔊 Listen</button>
+    </div>
+    <div class="word-card">
+      <h3>Dream 🌙</h3>
+      <p>Мечта</p>
+      <button onclick="playSound('dream')">🔊 Listen</button>
+    </div>
+  </div>
+
+  <div id="quiz">
+    <h2>🧠 Mini Quiz</h2>
+    <p>How do you say "друг" in English?</p>
+    <button onclick="checkAnswer('Apple')">Apple</button>
+    <button onclick="checkAnswer('Friend')">Friend</button>
+    <button onclick="checkAnswer('Dream')">Dream</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function playSound(word) {
+      const audio = new Audio(https://ssl.gstatic.com/dictionary/static/sounds/20200429/${word}--_gb_1.mp3);
+      audio.play();
+    }
+
+    function checkAnswer(answer) {
+      const result = document.getElementById('result');
+      if (answer === 'Friend') {
+        result.textContent = "✅ Correct! 'Friend' means 'друг'";
+      } else {
+        result.textContent = "❌ Try again!";
+      }
+    }
+  </script>
+</body>
+</html>
